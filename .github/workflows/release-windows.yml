@@ -1,0 +1,96 @@
+name: release-windows
+
+# 发布流水（与 xmtool-versioning 发布链对齐）：
+#   push tag v* 或 workflow_dispatch 传 tag -> windows-latest 构建 -> 打包 + SHA256SUMS -> 附到同名 Release
+#   dry_run=true 时只构建并上传 workflow artifact，不写 Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "release tag (e.g. v2.1.3)"
+        required: true
+        default: "v2.1.3"
+      dry_run:
+        description: "只构建+校验和，不上传 Release"
+        type: boolean
+        default: false
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 版本一致性断言（tag = AssemblyInfo）
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re, sys
+          ver = os.environ["TAG"].lstrip("v")
+          t = open("src/RemoteDesktopPlus/Properties/AssemblyInfo.cs", encoding="utf-8").read()
+          m = re.search(r'AssemblyInformationalVersion\("(\d+\.\d+\.\d+)', t)
+          got = m.group(1) if m else ""
+          print(f"tag={ver} AssemblyInfo={got}")
+          sys.exit(0 if got == ver else 1)
+          PY
+
+      - name: 发布构建（精简版 + 整合版）
+        shell: bash
+        env:
+          DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+        run: |
+          cd src/RemoteDesktopPlus
+          dotnet publish RemoteDesktopPlus.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=none -o publish_slim
+          dotnet publish RemoteDesktopPlus.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o publish_full
+
+      - name: 打包 + 校验和
+        shell: bash
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python - <<'PY'
+          import glob, os, shutil
+          ver = os.environ["TAG"].lstrip("v")
+          os.makedirs("dist", exist_ok=True)
+          for variant, sub in (("slim", "publish_slim"), ("full", "publish_full")):
+              src = glob.glob(f"src/RemoteDesktopPlus/{sub}/*.exe")
+              if len(src) != 1:
+                  raise SystemExit(f"{sub}: 期望 1 个 exe，实际 {src}")
+              dst = f"dist/xmtool-{variant}-v{ver}.exe"
+              shutil.copy2(src[0], dst)
+              print(dst, os.path.getsize(dst))
+          PY
+          cd dist
+          sha256sum xmtool-*.exe > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: xmtool-release
+          path: dist/
+
+      - name: 上传 Release
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$TAG" --repo "${{ github.repository }}" >/dev/null 2>&1 || gh release create "$TAG" --repo "${{ github.repository }}" --title "$TAG" --generate-notes
+          gh release upload "$TAG" dist/xmtool-*.exe dist/SHA256SUMS.txt --clobber --repo "${{ github.repository }}"
