@@ -27,7 +27,7 @@ jobs:
     env:
       TOOL_ID: 'xmdesktop'
       TOOL_NAME: '枢联'
-      REPOSITORY: 'CodeCoreLab/xmtool'
+      REPOSITORY: 'CodeCoreLab/tolink-dotnet'
       ASSET_PREFIX: 'xmdesktop'
       PUBLIC_KEY: 'gZ55o0UvmZxvssfbcV0nozbFqEF7pZc4jZLwslgmwPM='
     steps:

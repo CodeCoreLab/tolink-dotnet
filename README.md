@@ -1,12 +1,12 @@
 # Tolink（非 Rust 版 · .NET / WPF）
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-8a2be2.svg)](LICENSE)[![Releases](https://img.shields.io/badge/Releases-latest-blue.svg)](https://github.com/CodeCoreLab/xmtool/releases)[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4.svg)]
+[![License: MIT](https://img.shields.io/badge/License-MIT-8a2be2.svg)](LICENSE)[![Releases](https://img.shields.io/badge/Releases-latest-blue.svg)](https://github.com/CodeCoreLab/tolink-dotnet/releases)[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4.svg)]
 
 **Tolink** —— 轻量的 Windows 远程桌面连接管理工具。品牌寓意：**to be link**，让每一次远程连接都成为可靠的链路。单机运行，不联网、不上云、无服务端；数据与密钥均不出本机。
 
-> 本仓库是 Tolink 的 **非 Rust 版本（.NET 8 / WPF）**。另有 **Rust 版本**（零 .NET 依赖，支持 Windows 与信创 Linux）：[CodeCoreLab/shulian](https://github.com/CodeCoreLab/shulian)。两个版本使用同一个 `data.db`，可互相打开；更新通道相互独立，互不影响。
+> 本仓库是 Tolink 的 **非 Rust 版本（.NET 8 / WPF）**。另有 **Rust 版本**（零 .NET 依赖，支持 Windows 与信创 Linux）：[CodeCoreLab/tolink](https://github.com/CodeCoreLab/tolink)。两个版本使用同一个 `data.db`，可互相打开；更新通道相互独立，互不影响。
 
-> 工程代号 `RemoteDesktopPlus` · 产品名 **Tolink**（旧名「枢联 ShuLian」）· 当前版本 **v2.1.4**
+> 工程代号 `RemoteDesktopPlus` · 产品名 **Tolink**（旧名「枢联 ShuLian」）· 当前版本 **v2.1.5**
 
 ---
 
@@ -17,8 +17,8 @@
 | 接手维护（构建/发布/排障） | **`docs/MAINTENANCE.md`** ← 第一入口 |
 | 理解代码结构（模块/数据流/扩展） | **`docs/ARCHITECTURE.md`** |
 | 看源码 | `src/RemoteDesktopPlus/`（全量代码在 `RemoteDesktopPlus.All.cs`） |
-| 拿安装包（非 Rust 版） | 仓库的 [Releases](https://github.com/CodeCoreLab/xmtool/releases) 页面 |
-| 拿 Rust 版（零 .NET 依赖） | [CodeCoreLab/shulian Releases](https://github.com/CodeCoreLab/shulian/releases/latest) |
+| 拿安装包（非 Rust 版） | 仓库的 [Releases](https://github.com/CodeCoreLab/tolink-dotnet/releases) 页面 |
+| 拿 Rust 版（零 .NET 依赖） | [CodeCoreLab/tolink Releases](https://github.com/CodeCoreLab/tolink/releases/latest) |
 | 了解依赖与许可 | [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
 
 ---
@@ -26,7 +26,7 @@
 ## 项目空间结构
 
 ```
-xmtool/
+tolink-dotnet/
 ├── src/RemoteDesktopPlus/   源码（唯一代码真源）
 ├── docs/                    文档（MAINTENANCE / ARCHITECTURE / 历史材料）
 ├── releases/                发布产物归档（按版本分目录 · 只归档，不在此运行）
@@ -78,7 +78,7 @@ xmtool/
 
 ### 非 Rust 版（本仓库，.NET / WPF）
 
-前往仓库的 [Releases](https://github.com/CodeCoreLab/xmtool/releases) 页面下载对应版本。
+前往仓库的 [Releases](https://github.com/CodeCoreLab/tolink-dotnet/releases) 页面下载对应版本。
 
 | 版本 | 大小 | 前提 |
 |---|---|---|
@@ -91,7 +91,7 @@ Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `T
 
 ### Rust 版（零 .NET 依赖，Windows / Linux）
 
-前往 [CodeCoreLab/shulian Releases](https://github.com/CodeCoreLab/shulian/releases/latest)（当前 **v0.1.0**）：
+前往 [CodeCoreLab/tolink Releases](https://github.com/CodeCoreLab/tolink/releases/latest)（当前 **v0.1.1**）：
 
 | 产物 | 适用 |
 |---|---|
@@ -106,7 +106,7 @@ Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `T
 | 运行时 | .NET 10 Desktop Runtime（精简版） | 无（使用系统 WebView2） |
 | 平台 | 仅 Windows | Windows x64 · Linux x64 · arm64 |
 | 数据文件 | 同一个 `data.db`，可互相打开 | 同左 |
-| 更新通道 | 本仓库 Release（`xmdesktop` 清单） | `shulian` 仓库 Release（`tolink` 清单，独立签名密钥），与本版互不影响 |
+| 更新通道 | `tolink-dotnet` 仓库 Release（`xmdesktop` 清单） | `tolink` 仓库 Release（`tolink` 清单，独立签名密钥），与本版互不影响 |
 
 Rust 版上线不会推送给非 Rust 版用户；本版可继续按原方式使用与升级。
 
