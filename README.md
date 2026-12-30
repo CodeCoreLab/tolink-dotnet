@@ -91,7 +91,7 @@ Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `T
 
 ### Rust 版（零 .NET 依赖，Windows / Linux）
 
-前往 [CodeCoreLab/tolink Releases](https://github.com/CodeCoreLab/tolink/releases/latest)（当前 **v0.1.1**）：
+前往 [CodeCoreLab/tolink Releases](https://github.com/CodeCoreLab/tolink/releases/latest)（当前 **v0.1.2**）：
 
 | 产物 | 适用 |
 |---|---|
