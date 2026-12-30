@@ -1,10 +1,12 @@
-# 枢联 ShuLian
+# Tolink（非 Rust 版 · .NET / WPF）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-8a2be2.svg)](LICENSE)[![Releases](https://img.shields.io/badge/Releases-latest-blue.svg)](https://github.com/CodeCoreLab/xmtool/releases)[![Platform: Windows](https://img.shields.io/badge/platform-Windows-0078D4.svg)]
 
-**枢联** —— 轻量的 Windows 远程桌面连接管理工具。命名取义：「枢」为枢纽，把散落各处的服务器收敛为一处运维支点；「联」为联接，让每一次远程联接一键直达。单机运行，不联网、不上云、无服务端；数据与密钥均不出本机。
+**Tolink** —— 轻量的 Windows 远程桌面连接管理工具。品牌寓意：**to be link**，让每一次远程连接都成为可靠的链路。单机运行，不联网、不上云、无服务端；数据与密钥均不出本机。
 
-> 工程代号 `RemoteDesktopPlus` · 产品名 **枢联** · 当前版本 **v2.0.0**（2026-11-04）
+> 本仓库是 Tolink 的 **非 Rust 版本（.NET 8 / WPF）**。另有 **Rust 版本**（零 .NET 依赖，支持 Windows 与信创 Linux）：[CodeCoreLab/shulian](https://github.com/CodeCoreLab/shulian)。两个版本使用同一个 `data.db`，可互相打开；更新通道相互独立，互不影响。
+
+> 工程代号 `RemoteDesktopPlus` · 产品名 **Tolink**（旧名「枢联 ShuLian」）· 当前版本 **v2.1.4**
 
 ---
 
@@ -15,7 +17,8 @@
 | 接手维护（构建/发布/排障） | **`docs/MAINTENANCE.md`** ← 第一入口 |
 | 理解代码结构（模块/数据流/扩展） | **`docs/ARCHITECTURE.md`** |
 | 看源码 | `src/RemoteDesktopPlus/`（全量代码在 `RemoteDesktopPlus.All.cs`） |
-| 拿安装包 | 仓库的 [Releases](https://github.com/CodeCoreLab/xmtool/releases) 页面 |
+| 拿安装包（非 Rust 版） | 仓库的 [Releases](https://github.com/CodeCoreLab/xmtool/releases) 页面 |
+| Rust 版（开发中，尚未发布） | [CodeCoreLab/shulian](https://github.com/CodeCoreLab/shulian) |
 | 了解依赖与许可 | [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
 
 ---
@@ -73,18 +76,39 @@ xmtool/
 
 ## 下载
 
+### 非 Rust 版（本仓库，.NET / WPF）
+
 前往仓库的 [Releases](https://github.com/CodeCoreLab/xmtool/releases) 页面下载对应版本。
 
 | 版本 | 大小 | 前提 |
 |---|---|---|
-| 精简版（框架依赖） `shulian-*-slim-win-x64.exe` | 2.9 MB | 需 .NET 10 Desktop Runtime |
-| 整合版（自包含） `shulian-*-full-win-x64.exe` | 73.4 MB | 无（x64 Win10+） |
+| 安装包 `xmdesktop-*-setup.exe` | — | 装到当前用户目录，无需管理员 |
+| 便携包 `xmdesktop-*-win-x64.zip` | — | 解压即用（x64 Win10+） |
 
-两个版本功能完全一致，只是分发方式不同：精简版需要系统已装 .NET 10 Desktop Runtime，
-整合版自带运行时、拷贝即用但体积大。下载后重命名为 `枢联.exe` 即可使用
-（Release 资产名用拼音 `shulian`，规避 GitHub 上传链路对非 ASCII 文件名的截断）。
+Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `Tolink.exe`。
 
 > 历史版本归档在 Releases 页面的旧 tag 下。
+
+### Rust 版（零 .NET 依赖，Windows / Linux）
+
+**尚未发布。** 源码见 [CodeCoreLab/shulian](https://github.com/CodeCoreLab/shulian)；发布后将提供以下产物：
+
+| 产物 | 适用 |
+|---|---|
+| `tolink-<版本>-setup.exe` | Windows x64 安装包（装到当前用户目录，无需管理员） |
+| `tolink-<版本>-win-x64.zip` | Windows x64 便携包，解压即用 |
+| `shulian-server-*` | Linux x64 / arm64（本地服务 + 浏览器 UI） |
+
+### 两个版本怎么选
+
+| | 非 Rust 版（本仓库） | Rust 版 |
+|---|---|---|
+| 运行时 | .NET 10 Desktop Runtime（精简版） | 无（使用系统 WebView2） |
+| 平台 | 仅 Windows | Windows x64 · Linux x64 · arm64 |
+| 数据文件 | 同一个 `data.db`，可互相打开 | 同左 |
+| 更新通道 | 本仓库 Release | `shulian` 仓库 Release，与本版互不影响 |
+
+Rust 版上线不会推送给非 Rust 版用户；本版可继续按原方式使用与升级。
 
 ---
 
@@ -109,7 +133,7 @@ dotnet build -c Release
 dotnet test
 
 # 产物
-bin/Release/net8.0-windows/枢联.exe
+bin/Release/net8.0-windows/枢联.exe   # 程序集名沿用旧名；分发时重命名为 Tolink.exe
 ```
 
 需要 **.NET 8 SDK 或更高版本**。
