@@ -17,7 +17,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: autoupdate-release-xmdesktop-${{ github.ref }}
+  group: autoupdate-release-tolink-dotnet-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -25,10 +25,10 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 90
     env:
-      TOOL_ID: 'xmdesktop'
-      TOOL_NAME: '枢联'
+      TOOL_ID: 'tolink-dotnet'
+      TOOL_NAME: 'Tolink (.NET)'
       REPOSITORY: 'CodeCoreLab/tolink-dotnet'
-      ASSET_PREFIX: 'xmdesktop'
+      ASSET_PREFIX: 'tolink-dotnet'
       PUBLIC_KEY: 'gZ55o0UvmZxvssfbcV0nozbFqEF7pZc4jZLwslgmwPM='
     steps:
       - uses: actions/checkout@v4
@@ -76,7 +76,7 @@ jobs:
           $env:DOTNET_CLI_TELEMETRY_OPTOUT = '1'
           dotnet publish src/RemoteDesktopPlus/RemoteDesktopPlus.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=none -o payload
           if ($LASTEXITCODE -ne 0) { throw 'dotnet publish failed' }
-          if (-not (Test-Path -LiteralPath 'payload/枢联.exe')) { throw 'missing 枢联.exe' }
+          if (-not (Test-Path -LiteralPath 'payload/Tolink.exe')) { throw 'missing Tolink.exe' }
 
 
       - name: Package installer, portable zip and update manifest
@@ -93,9 +93,9 @@ jobs:
           $outDir = Join-Path $env:GITHUB_WORKSPACE 'release-out'
           $relArgs = @{
             ToolId = $env:TOOL_ID; ToolName = $env:TOOL_NAME; Version = $env:VERSION
-            Repository = $env:REPOSITORY; Executable = '枢联.exe'; PayloadDir = 'payload'
+            Repository = $env:REPOSITORY; Executable = 'Tolink.exe'; PayloadDir = 'payload'
             PublicKey = $env:PUBLIC_KEY; OutputDir = $outDir; AssetPrefix = $env:ASSET_PREFIX
-            Arguments = @(); Processes = @('枢联.exe')
+            Arguments = @(); Processes = @('Tolink.exe')
             ReleaseTag = ''; LaunchOnStart = $true
             AliasExecutable = ''
             RequireAdmin = $true; NoShortcuts = $false
@@ -111,7 +111,7 @@ jobs:
 
           # 产物侧断言：payload 必备文件、配置字段、清单哈希与大小
           $payloadDir = Join-Path $outDir 'payload'
-          foreach ($f in @('StarCodeDevUpdater.exe', 'update-config.json', '枢联.exe')) {
+          foreach ($f in @('StarCodeDevUpdater.exe', 'update-config.json', 'Tolink.exe')) {
             if (-not (Test-Path -LiteralPath (Join-Path $payloadDir $f))) { throw "payload missing: $f" }
           }
           if ('' -ne '') {
@@ -149,7 +149,7 @@ jobs:
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: xmdesktop-release
+          name: tolink-dotnet-release
           path: |
             release-out/*-setup.exe
             release-out/*-win-x64.zip
@@ -173,7 +173,7 @@ jobs:
           cd release-out
           ls -lh
           if ! gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            gh release create "$TAG" --target "${{ github.sha }}" --repo "$GITHUB_REPOSITORY" --title "$TAG" --notes "星码台自动更新版本 $VERSION" --latest
+            gh release create "$TAG" --target "${{ github.sha }}" --repo "$GITHUB_REPOSITORY" --title "Tolink (.NET) $TAG" --notes "Tolink (.NET / WPF) $VERSION" --latest
           fi
-          gh release upload "$TAG" "xmdesktop-$VERSION-setup.exe" "xmdesktop-$VERSION-win-x64.zip" update.json update.json.sig SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
+          gh release upload "$TAG" "tolink-dotnet-$VERSION-setup.exe" "tolink-dotnet-$VERSION-win-x64.zip" update.json update.json.sig SHA256SUMS.txt --clobber --repo "$GITHUB_REPOSITORY"
           echo "Published release $TAG"

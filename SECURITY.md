@@ -4,7 +4,7 @@
 
 | 项目 | 支持版本 | 说明 |
 |---|---|---|
-| xmtool（小马远程桌面） | v1.0.x | WPF / .NET 8，Windows 10+ |
+| Tolink（.NET / WPF 版） | v2.2.x | WPF / .NET 10，Windows 10+ |
 | pmvault（密码管理器） | 当前 main | Go 1.23+，Windows / Linux / macOS（构建层面） |
 | work-reminder（工作提醒助手） | v2.0.x | Rust + Tauri 2，Windows 10+ |
 | team-planner（团队协作台） | 当前 main | 纯前端，任意现代浏览器 |
@@ -95,7 +95,7 @@
 | team-planner | 数据存于浏览器本地存储，无服务端 | 多设备不同步；清浏览器数据即丢失，请用内置导出备份 |
 | pmvault | 主密钥在内存中，进程结束即失效 | 每次重启需重新解锁；这是「主密钥不落盘」的代价 |
 | work-reminder | 数据文件为 JSON，非数据库 | 任务量级到数千条后读写性能会下降 |
-| xmtool | 密码用 Windows DPAPI 保护 | **换机器 / 换用户后无法解密**，属预期行为 |
+| Tolink（.NET 版） | 密码用 Windows DPAPI 保护 | **换机器 / 换用户后无法解密**，属预期行为 |
 
 ---
 

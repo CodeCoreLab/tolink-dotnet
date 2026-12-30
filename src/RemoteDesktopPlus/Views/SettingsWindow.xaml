@@ -576,7 +576,7 @@
                       <TextBlock Style="{StaticResource RowTitle}" Text="Web 帐户登录" />
                       <TextBlock Style="{StaticResource RowDesc}" Text="使用 Web 帐户登录远程计算机" />
                     </StackPanel>
-                    <CheckBox Grid.Column="1" IsChecked="False" VerticalAlignment="Center" IsEnabled="False" ToolTip="保留项：枢联当前未实现 Web 账户认证通道" />
+                    <CheckBox Grid.Column="1" IsChecked="False" VerticalAlignment="Center" IsEnabled="False" ToolTip="保留项：Tolink当前未实现 Web 账户认证通道" />
                   </Grid>
                 </StackPanel>
               </Border>

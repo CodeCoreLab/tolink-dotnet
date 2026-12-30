@@ -102,7 +102,7 @@ cd src/RemoteDesktopPlus && dotnet build -c Release
 | `chore` | 构建、依赖、配置等杂项 |
 | `perf` | 性能优化 |
 
-scope 用项目名或模块名：`feat(pmvault): ...`、`fix(xmtool): ...`。
+scope 用项目名或模块名：`feat(pmvault): ...`、`fix(tolink-dotnet): ...`。
 
 示例：
 

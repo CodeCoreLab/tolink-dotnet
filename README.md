@@ -6,7 +6,7 @@
 
 > 本仓库是 Tolink 的 **非 Rust 版本（.NET 8 / WPF）**。另有 **Rust 版本**（零 .NET 依赖，支持 Windows 与信创 Linux）：[CodeCoreLab/tolink](https://github.com/CodeCoreLab/tolink)。两个版本使用同一个 `data.db`，可互相打开；更新通道相互独立，互不影响。
 
-> 工程代号 `RemoteDesktopPlus` · 产品名 **Tolink**（旧名「枢联 ShuLian」）· 当前版本 **v2.1.5**
+> 工程代号 `RemoteDesktopPlus` · 产品名 **Tolink**（旧名「枢联 ShuLian」）· 当前版本 **v2.2.0**
 
 ---
 
@@ -82,10 +82,12 @@ tolink-dotnet/
 
 | 版本 | 大小 | 前提 |
 |---|---|---|
-| 安装包 `xmdesktop-*-setup.exe` | — | 装到当前用户目录，无需管理员 |
-| 便携包 `xmdesktop-*-win-x64.zip` | — | 解压即用（x64 Win10+） |
+| 安装包 `tolink-dotnet-*-setup.exe` | — | 装到当前用户目录，无需管理员 |
+| 便携包 `tolink-dotnet-*-win-x64.zip` | — | 解压即用（x64 Win10+） |
 
-Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `Tolink.exe`。
+产物程序名与窗口标题已统一为 `Tolink.exe`；安装器显示名与快捷方式为 `Tolink (.NET)`，避免与 Rust 版 `Tolink` 混淆。
+
+> **从 v2.1.5 及更早版本升级**：更新通道标识由 `xmdesktop` 更名为 `tolink-dotnet`，旧版更新器校验 `tool_id` / `asset_prefix`，无法自动跨过改名；请手动下载 v2.2.0 安装包安装一次（`data.db` 共用，数据不受影响），之后恢复自动更新。安装目录改为 `%LOCALAPPDATA%\StarCodeDev\tolink-dotnet`，确认新版本无误后可卸载旧版（旧目录 `%LOCALAPPDATA%\StarCodeDev\xmdesktop`）。
 
 > 历史版本归档在 Releases 页面的旧 tag 下。
 
@@ -106,7 +108,7 @@ Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `T
 | 运行时 | .NET 10 Desktop Runtime（精简版） | 无（使用系统 WebView2） |
 | 平台 | 仅 Windows | Windows x64 · Linux x64 · arm64 |
 | 数据文件 | 同一个 `data.db`，可互相打开 | 同左 |
-| 更新通道 | `tolink-dotnet` 仓库 Release（`xmdesktop` 清单） | `tolink` 仓库 Release（`tolink` 清单，独立签名密钥），与本版互不影响 |
+| 更新通道 | `tolink-dotnet` 仓库 Release（`tolink-dotnet` 清单） | `tolink` 仓库 Release（`tolink` 清单，独立签名密钥），与本版互不影响 |
 
 Rust 版上线不会推送给非 Rust 版用户；本版可继续按原方式使用与升级。
 
@@ -133,7 +135,7 @@ dotnet build -c Release
 dotnet test
 
 # 产物
-bin/Release/net8.0-windows/枢联.exe   # 程序集名沿用旧名；分发时重命名为 Tolink.exe
+bin/Release/net10.0-windows/Tolink.exe
 ```
 
 需要 **.NET 8 SDK 或更高版本**。

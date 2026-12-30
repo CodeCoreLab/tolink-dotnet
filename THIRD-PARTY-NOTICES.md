@@ -1,4 +1,4 @@
-# 第三方组件与许可声明 — xmtool（小马远程桌面）
+# 第三方组件与许可声明 — Tolink（.NET / WPF 版）
 
 本文件列出本项目使用的第三方组件及其许可协议。
 
@@ -6,7 +6,7 @@
 （`PackageReference` / `go.mod` / `Cargo.toml`）在构建时还原。
 克隆本仓库后执行对应的构建命令，即可获得完整的依赖树。
 
-## xmtool（小马远程桌面）
+## Tolink（.NET / WPF 版）
 
 技术栈：C# / .NET 8 / WPF
 

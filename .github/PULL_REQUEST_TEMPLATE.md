@@ -8,7 +8,7 @@
 
 ## 涉及项目
 
-- [ ] xmtool（小马远程桌面）
+- [ ] Tolink（.NET / WPF 版）
 - [ ] pmvault（密码管理器）
 - [ ] work-reminder（工作提醒助手）
 - [ ] team-planner（团队协作台）

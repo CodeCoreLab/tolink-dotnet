@@ -11,7 +11,7 @@
     <LangVersion>11.0</LangVersion>
     <IsPackable>false</IsPackable>
     <RootNamespace>RemoteDesktopPlus.Tests</RootNamespace>
-    <!-- 测试程序集名与主程序集中文名区分开，避免加载混淆 -->
+    <!-- 测试程序集名与主程序集名区分开，避免加载混淆 -->
     <AssemblyName>RemoteDesktopPlus.Tests</AssemblyName>
   </PropertyGroup>
 

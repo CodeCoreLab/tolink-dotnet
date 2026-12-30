@@ -1,4 +1,4 @@
-# 变更日志 — 枢联（xmdesktop）
+# 变更日志 — Tolink（.NET / WPF 版）
 
 本文件记录本项目的变更。
 
@@ -6,6 +6,14 @@
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
 ## [未发布]
+
+## [2.2.0] - 2026-12-30
+
+### 变更
+
+- **产品与产物统一更名 Tolink**：程序集名、窗口标题、托盘与关于页显示由「枢联」改为 **Tolink**，产物 `枢联.exe` → `Tolink.exe`；工程代号 `RemoteDesktopPlus` 与内部命名空间不变
+- **更新通道标识更名为 tolink-dotnet**：`tool_id` / `asset_prefix` 由 `xmdesktop` 改为 `tolink-dotnet`；安装目录改为 `%LOCALAPPDATA%\StarCodeDev\tolink-dotnet`；安装包与便携包为 `tolink-dotnet-<版本>-setup.exe` / `tolink-dotnet-<版本>-win-x64.zip`；安装器显示名与快捷方式为 `Tolink (.NET)`（与 Rust 版 `Tolink` 区分）
+- **旧版升级说明**：v2.1.5 及更早版本的更新器校验 `tool_id` / `asset_prefix`，通道改名后无法自动升级；请手动下载 v2.2.0 安装包安装一次（`data.db` 共用，数据不受影响），之后恢复自动更新
 
 ### 新增
 
