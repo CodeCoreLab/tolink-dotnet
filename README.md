@@ -18,7 +18,7 @@
 | 理解代码结构（模块/数据流/扩展） | **`docs/ARCHITECTURE.md`** |
 | 看源码 | `src/RemoteDesktopPlus/`（全量代码在 `RemoteDesktopPlus.All.cs`） |
 | 拿安装包（非 Rust 版） | 仓库的 [Releases](https://github.com/CodeCoreLab/xmtool/releases) 页面 |
-| Rust 版（开发中，尚未发布） | [CodeCoreLab/shulian](https://github.com/CodeCoreLab/shulian) |
+| 拿 Rust 版（零 .NET 依赖） | [CodeCoreLab/shulian Releases](https://github.com/CodeCoreLab/shulian/releases/latest) |
 | 了解依赖与许可 | [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) |
 
 ---
@@ -91,12 +91,12 @@ Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `T
 
 ### Rust 版（零 .NET 依赖，Windows / Linux）
 
-**尚未发布。** 源码见 [CodeCoreLab/shulian](https://github.com/CodeCoreLab/shulian)；发布后将提供以下产物：
+前往 [CodeCoreLab/shulian Releases](https://github.com/CodeCoreLab/shulian/releases/latest)（当前 **v0.1.0**）：
 
 | 产物 | 适用 |
 |---|---|
-| `tolink-<版本>-setup.exe` | Windows x64 安装包（装到当前用户目录，无需管理员） |
-| `tolink-<版本>-win-x64.zip` | Windows x64 便携包，解压即用 |
+| `tolink-<版本>-setup.exe` | Windows x64 安装包（装到当前用户目录，无需管理员；内置签名自动更新） |
+| `tolink-<版本>-win-x64.zip` | Windows x64 便携包，解压即用（双击 `StarCodeDevUpdater.exe` 自动检查更新） |
 | `shulian-server-*` | Linux x64 / arm64（本地服务 + 浏览器 UI） |
 
 ### 两个版本怎么选
@@ -106,7 +106,7 @@ Release 资产名沿用旧名 `xmdesktop`；下载后可将程序重命名为 `T
 | 运行时 | .NET 10 Desktop Runtime（精简版） | 无（使用系统 WebView2） |
 | 平台 | 仅 Windows | Windows x64 · Linux x64 · arm64 |
 | 数据文件 | 同一个 `data.db`，可互相打开 | 同左 |
-| 更新通道 | 本仓库 Release | `shulian` 仓库 Release，与本版互不影响 |
+| 更新通道 | 本仓库 Release（`xmdesktop` 清单） | `shulian` 仓库 Release（`tolink` 清单，独立签名密钥），与本版互不影响 |
 
 Rust 版上线不会推送给非 Rust 版用户；本版可继续按原方式使用与升级。
 
